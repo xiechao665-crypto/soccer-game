@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunfield vs Northmere</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0d1f14; height: 100%; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2f5ee; }
+  #stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 800px; }
+  .hidden { display: none !important; }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(8, 18, 10, 0.66); padding: 40px;
+  }
+  .overlay h1 {
+    font-family: Georgia, 'Times New Roman', serif; font-size: 58px;
+    color: #ffd740; margin-bottom: 8px; text-shadow: 0 3px 14px rgba(0,0,0,0.85);
+  }
+  .overlay h1 .vs { color: #f2f5ee; font-size: 34px; vertical-align: middle; }
+  .overlay h1 .nor { color: #39a7c9; }
+  .overlay p { font-size: 20px; line-height: 1.55; max-width: 660px; color: #eef3e6; }
+  .overlay .hint { font-size: 16.5px; color: #cfe3bd; margin-top: 18px; line-height: 1.7; }
+  .overlay .hint b { color: #ffd740; font-weight: 700; }
+  .overlay button {
+    margin-top: 30px; font-family: inherit; font-size: 22px; font-weight: 700;
+    color: #20300f; background: #f2a81d; border: none; border-radius: 10px;
+    padding: 14px 44px; cursor: pointer;
+  }
+  .overlay button:hover { background: #ffb63e; }
+  #final-result { font-size: 30px; font-weight: 700; color: #ffffff; margin-top: 10px; }
+  #final-score { font-size: 21px; color: #cfe3bd; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+
+  <div id="title" class="overlay">
+    <h1>Sunfield <span class="vs">vs</span> <span class="nor">Northmere</span></h1>
+    <p>Five a side under the lights. Ninety minutes on the clock, two on
+    the wall: steer Sunfield's gold shirts, shape a move, and beat the
+    Northmere press before the whistle.</p>
+    <p class="hint">
+      <b>WASD / arrows</b> move &nbsp;·&nbsp; <b>Shift</b> sprint (mind the stamina bar)<br>
+      <b>J / Space</b> pass &nbsp;·&nbsp; <b>K</b> shoot &nbsp;·&nbsp; your nearest man is auto-selected, ringed in gold
+    </p>
+    <button id="begin" type="button">Kick off</button>
+  </div>
+
+  <div id="fulltime" class="overlay hidden">
+    <h1>Full Time</h1>
+    <p id="final-result"></p>
+    <p id="final-score"></p>
+    <p class="hint">The crowd drifts home. Fancy another ninety minutes?</p>
+    <button id="again" type="button">Play again</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
